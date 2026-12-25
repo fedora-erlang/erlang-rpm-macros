@@ -156,7 +156,10 @@ done \
 # Declarative buildsystem, requires RPM 4.20+ to work
 # https://rpm-software-management.github.io/rpm/manual/buildsystem.html
 %buildsystem_rebar3_conf() %nil
-%buildsystem_rebar3_generate_buildrequires() %nil
+# The dependencies, build plugins and test dependencies of rebar.config, see
+# %erlang_buildrequires; BuildOption(generate_buildrequires) passes more
+# options to it, e.g. -x NAME,... for the ones which aren't packaged
+%buildsystem_rebar3_generate_buildrequires() %erlang_buildrequires -t %*
 %buildsystem_rebar3_build() %erlang3_compile %*
 %buildsystem_rebar3_install() %erlang3_install %*
 %buildsystem_rebar3_check() %erlang3_test %*
