@@ -70,17 +70,26 @@ BuildOption(check): -c
 `%erlang_buildrequires` reads `rebar.config` (and `rebar.config.script`, as
 rebar3 does) of the application and of any applications under `apps/`, and
 prints a BuildRequires for every dependency and build plugin in the form
-`(erlang(NAME) or erlang-NAME)`. It is opt-in: add a `%generate_buildrequires`
-section, in a declarative spec as well:
+`(erlang(NAME) or erlang-NAME)`. `-t` adds the dependencies of the `test`
+profile, and `-x NAME,...` skips dependencies which aren't packaged (it may be
+repeated). Development plugins (`project_plugins`) and `raw` dependencies are
+skipped.
+
+A declarative spec (`BuildSystem: rebar3`) gets these BuildRequires
+automatically, with `-t`. Pass further options with
+`BuildOption(generate_buildrequires)`:
+
+```spec
+BuildOption(generate_buildrequires): -x eqwalizer_support
+```
+
+A spec using the classic macros opts in with a `%generate_buildrequires`
+section:
 
 ```spec
 %generate_buildrequires
-%erlang_buildrequires -t -x eqwalizer_support
+%erlang_buildrequires -t
 ```
-
-`-t` adds the dependencies of the `test` profile, and `-x NAME,...` skips
-dependencies which aren't packaged (it may be repeated). Development plugins
-(`project_plugins`) and `raw` dependencies are skipped.
 
 ### Classic macros
 
